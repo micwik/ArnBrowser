@@ -32,7 +32,7 @@
 #include <QDebug>
 
 
-LogWindow::LogWindow(QSettings *appSettings, const ConnectorPath &conPath, QWidget *parent) :
+LogWindow::LogWindow( QSettings *appSettings, const ConnectorPath &conPath, QWidget *parent) :
     QDialog(parent),
     _ui(new Ui::LogWindow)
 {
@@ -70,17 +70,26 @@ LogWindow::~LogWindow()
 }
 
 
-void LogWindow::doPipeInputRq(QString text)
+void LogWindow::doPipeInputRq( const QString& text)
 {
-    doWriteToLog( text);
+    doWriteToLog( ">" + text);
 }
 
 
-void LogWindow::doPipeInputPv(QString text)
+void LogWindow::doPipeInputPv( const QString& text)
+{
+    doWriteToLog( "<" + text);
+}
+
+
+void  LogWindow::doWriteToLog( const QString& text)
 {
     if (!_logFile.isOpen())  return;
 
-    _logFile.write( text.toUtf8());
+    _logFile.write( text.toUtf8() + "\n");
+
+    ++_logLines;
+    _ui->lines->setText( QString::number( _logLines));
 }
 
 
@@ -107,17 +116,6 @@ void LogWindow::on_browseButton_clicked()
     _ui->fileNameEdit->setText( fileName);
 
     _fileDir = fileInfo.absolutePath();
-}
-
-
-void  LogWindow::doWriteToLog( const QString& text)
-{
-    if (!_logFile.isOpen())  return;
-
-    _logFile.write( text.toUtf8() + "\n");
-
-    ++_logLines;
-    _ui->lines->setText( QString::number( _logLines));
 }
 
 

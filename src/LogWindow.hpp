@@ -46,14 +46,14 @@ public:
     ~LogWindow();
 
 private slots:
-    void  doPipeInputRq( QString text);
-    void  doPipeInputPv( QString text);
+    void  doPipeInputRq( const QString& text);
+    void  doPipeInputPv( const QString& text);
     void  on_startLogButton_clicked();
     void  on_browseButton_clicked();
 
 private:
     void  doWriteToLog( const QString& text);
-    void  closeEvent(QCloseEvent *event);
+    void  closeEvent( QCloseEvent *event);
     void  readSettings();
     void  writeSettings();
 
