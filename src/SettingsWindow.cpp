@@ -40,6 +40,8 @@ SettingsWindow::SettingsWindow( SettingsHandler* settings, QWidget* parent) :
     _ui->setupUi( this);
     this->setWindowTitle( QString("Settings - ArnBrowser"));
     _ui->encryptEdit->addItems( Arn::EncryptPolicy::txt().getBasicTextList());
+    _ui->encryptVerEdit->setRange( 1, int(Arn::encryptVerMax));
+    _ui->encryptVerEdit->setSuffix( QString("   (1 .. %1)").arg( int(Arn::encryptVerMax)));
     setModal( true);
     show();
 
@@ -107,6 +109,7 @@ void  SettingsWindow::readSettings()
     _ui->locationEdit->setText( _settings->d.location);
     _ui->rowsEdit->setText( QString::number( _settings->d.maxRows));
     _ui->encryptEdit->setCurrentIndex( _settings->d.encryptPol);
+    _ui->encryptVerEdit->setValue( _settings->d.encryptVerMin);
 }
 
 
@@ -121,5 +124,6 @@ void  SettingsWindow::writeSettings()
     _settings->d.location   = _ui->locationEdit->text();
     _settings->d.maxRows    = _ui->rowsEdit->text().toInt();
     _settings->d.encryptPol = _ui->encryptEdit->currentIndex();
+    _settings->d.encryptVerMin = _ui->encryptVerEdit->value();
     _settings->writeSettings();
 }

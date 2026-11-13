@@ -195,6 +195,7 @@ void  MainWindow::connection( bool isConnect)
         wimXsm.add("Location", _settings->d.location);
         _arnClient->setWhoIAm( wimXsm);
         _arnClient->setEncryptPolicy( Arn::EncryptPolicy::fromInt( _settings->d.encryptPol));
+        _arnClient->setEncryptVerMin( _settings->d.encryptVerMin);
 
         _arnClient->connectToArn( _ui->hostEdit->text(), _ui->portEdit->value());
         _connector->setCurHost( _ui->hostEdit->text());
@@ -828,7 +829,7 @@ void  MainWindow::doStartLogin( int contextCode)
 
     if (contextCode == 5) {
         connection( false);
-        clientError("Encryption policy mismatch for Arn client/server");
+        clientError("Encryption policy or version mismatch for Arn client/server");
         return;
     }
 
