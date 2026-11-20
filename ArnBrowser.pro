@@ -8,7 +8,7 @@ ARN += qml        # QML support
 # ARN += zeroconf   # Using part of Bonjour (R), Apple's (R) implementation of zero-configuration networking.
 ARN += discover   # High level service discovery using <zeroconf> and optionally <server> for remote config.
 #
-# CONFIG += ArnLibCompile  # Compile ArnLib source into application. Be ware, breaks LGPL.
+CONFIG += ArnLibCompile  # Compile ArnLib source into application. Be ware, breaks LGPL.
 # CONFIG += ArnRealFloat   # Use float as real type, default is double. Must be same in application & lib pro-file.
 # CONFIG += mDnsIntern     # Use internal mDNS code for zero-config (no external dependency)
 #

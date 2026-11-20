@@ -46,8 +46,8 @@ void  SettingsHandler::readSettings()
     d.font       = _appSettings->value("set/font",          QString()).toString();
     d.maxRows    = _appSettings->value("set/maxRows",       10000).toInt();
     d.encryptPol = _appSettings->value("set/encryptPolicy", Arn::EncryptPolicy::PreferNo).toInt();
-    d.encryptVerMin = qBound( 1, _appSettings->value("set/encryptVerMin", 1).toInt(),
-                              int(Arn::encryptVerMax));
+    d.securityVerMin = qBound( 1, _appSettings->value("set/securityVerMin", 1).toInt(),
+                              int(Arn::securityVerMax));
 }
 
 
@@ -59,6 +59,6 @@ void  SettingsHandler::writeSettings()
     _appSettings->setValue("set/font",          d.font);
     _appSettings->setValue("set/maxRows",       d.maxRows);
     _appSettings->setValue("set/encryptPolicy", d.encryptPol);
-    _appSettings->setValue("set/encryptVerMin", d.encryptVerMin);
+    _appSettings->setValue("set/securityVerMin", d.securityVerMin);
 }
 

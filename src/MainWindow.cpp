@@ -195,7 +195,7 @@ void  MainWindow::connection( bool isConnect)
         wimXsm.add("Location", _settings->d.location);
         _arnClient->setWhoIAm( wimXsm);
         _arnClient->setEncryptPolicy( Arn::EncryptPolicy::fromInt( _settings->d.encryptPol));
-        _arnClient->setEncryptVerMin( _settings->d.encryptVerMin);
+        _arnClient->setSecurityVerMin( _settings->d.securityVerMin);
 
         _arnClient->connectToArn( _ui->hostEdit->text(), _ui->portEdit->value());
         _connector->setCurHost( _ui->hostEdit->text());
@@ -817,6 +817,9 @@ void MainWindow::doClientStateChanged( int status)
     _ui->connectStat->setVisible( _wasContact);
 
     _ui->encryptStat->setVisible( _arnClient->isEncrypted() && _wasConnect);
+    _ui->encryptStat->setToolTip( _arnClient->isServerVerified()
+                                  ? "Encrypted, server verified"
+                                  : "Encrypted, server not verified");
 
     _ui->chatButton->setVisible( _wasConnect);
 }
@@ -830,6 +833,11 @@ void  MainWindow::doStartLogin( int contextCode)
     if (contextCode == 5) {
         connection( false);
         clientError("Encryption policy or version mismatch for Arn client/server");
+        return;
+    }
+    if (contextCode == 6) {
+        connection( false);
+        clientError("Connection attacked (man in the middle) - login aborted");
         return;
     }
 

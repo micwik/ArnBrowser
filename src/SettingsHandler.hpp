@@ -39,7 +39,7 @@ public:
         QString  font;
         int  maxRows;
         int  encryptPol;
-        int  encryptVerMin;
+        int  securityVerMin;
     };
 
     SettingsHandler( QSettings* appSettings);
