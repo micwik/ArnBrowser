@@ -196,6 +196,7 @@ void  MainWindow::connection( bool isConnect)
         _arnClient->setWhoIAm( wimXsm);
         _arnClient->setEncryptPolicy( Arn::EncryptPolicy::fromInt( _settings->d.encryptPol));
         _arnClient->setSecurityVerMin( _settings->d.securityVerMin);
+        _arnClient->setLoginKeyRoundsMin( _settings->d.loginKeyRoundsMin);
 
         _arnClient->connectToArn( _ui->hostEdit->text(), _ui->portEdit->value());
         _connector->setCurHost( _ui->hostEdit->text());

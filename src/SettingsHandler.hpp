@@ -40,6 +40,7 @@ public:
         int  maxRows;
         int  encryptPol;
         int  securityVerMin;
+        int  loginKeyRoundsMin;
     };
 
     SettingsHandler( QSettings* appSettings);

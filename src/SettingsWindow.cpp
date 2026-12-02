@@ -42,6 +42,8 @@ SettingsWindow::SettingsWindow( SettingsHandler* settings, QWidget* parent) :
     _ui->encryptEdit->addItems( Arn::EncryptPolicy::txt().getBasicTextList());
     _ui->securityVerEdit->setRange( 1, int(Arn::securityVerMax));
     _ui->securityVerEdit->setSuffix( QString("   (1 .. %1)").arg( int(Arn::securityVerMax)));
+    _ui->loginKeyRoundsEdit->setRange( 1, Arn::loginKeyRoundsMax);
+    _ui->loginKeyRoundsEdit->setSingleStep( 1000);
     setModal( true);
     show();
 
@@ -110,6 +112,7 @@ void  SettingsWindow::readSettings()
     _ui->rowsEdit->setText( QString::number( _settings->d.maxRows));
     _ui->encryptEdit->setCurrentIndex( _settings->d.encryptPol);
     _ui->securityVerEdit->setValue( _settings->d.securityVerMin);
+    _ui->loginKeyRoundsEdit->setValue( _settings->d.loginKeyRoundsMin);
 }
 
 
@@ -125,5 +128,6 @@ void  SettingsWindow::writeSettings()
     _settings->d.maxRows    = _ui->rowsEdit->text().toInt();
     _settings->d.encryptPol = _ui->encryptEdit->currentIndex();
     _settings->d.securityVerMin = _ui->securityVerEdit->value();
+    _settings->d.loginKeyRoundsMin = _ui->loginKeyRoundsEdit->value();
     _settings->writeSettings();
 }

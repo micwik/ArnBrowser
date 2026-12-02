@@ -48,6 +48,9 @@ void  SettingsHandler::readSettings()
     d.encryptPol = _appSettings->value("set/encryptPolicy", Arn::EncryptPolicy::PreferNo).toInt();
     d.securityVerMin = qBound( 1, _appSettings->value("set/securityVerMin", 1).toInt(),
                               int(Arn::securityVerMax));
+    d.loginKeyRoundsMin = qBound( 1, _appSettings->value("set/loginKeyRoundsMin",
+                                                         Arn::loginKeyRoundsDefault).toInt(),
+                                  Arn::loginKeyRoundsMax);
 }
 
 
@@ -60,5 +63,6 @@ void  SettingsHandler::writeSettings()
     _appSettings->setValue("set/maxRows",       d.maxRows);
     _appSettings->setValue("set/encryptPolicy", d.encryptPol);
     _appSettings->setValue("set/securityVerMin", d.securityVerMin);
+    _appSettings->setValue("set/loginKeyRoundsMin", d.loginKeyRoundsMin);
 }
 
