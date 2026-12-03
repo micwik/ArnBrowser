@@ -14,6 +14,22 @@ Minor
 
 
 
+Done in 4.2
+-----------
+
+* Needs ArnLib 4.2
+* Fixed Log (file) from Pv path, added direction indicator to line
+* Added Security version min setting
+* Added login key rounds min setting
+
+
+Done in 4.1
+-----------
+
+* Added support for SSL encryption (ArnLib 4.1)
+* Added setting for encrypt policy
+
+
 Done in 4.0
 -----------
 

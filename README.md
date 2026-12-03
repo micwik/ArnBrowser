@@ -1,4 +1,4 @@
-    Copyright (C) 2010-2022 Michael Wiklund.
+    Copyright (C) 2010-2026 Michael Wiklund.
     All rights reserved.
     Contact: arnlib@wiklunden.se
 
@@ -11,8 +11,8 @@ All data objects are real time presented in a tree view.
 
 ## Installation and usage
 
-Read [Install.md](Install.md) how to build, install and use.
-This ArnBrowser depends on ArnLib 4.1 or later.
+Read [Install.md](doc/Install.md) how to build, install and use.
+This ArnBrowser depends on ArnLib 4.2 or later.
 <Br><Br>
 
 
@@ -50,9 +50,13 @@ This ArnBrowser depends on ArnLib 4.1 or later.
 * Settings dialog.
   Contains genertor for password hash (to login system).
 
-* Log dialog for saving a stream (pipe) to a file.
+* Log dialog for saving a stream (pipe) to a file, with direction indicator on each line.
 
 * Content menu has new items for loading and saving binary file to/from ArnObject.
 
 * Support for Sub Enums
+
+* Support for SSL encryption.
+
+* Security settings: encrypt policy, minimum security version and minimum login key rounds.
 
