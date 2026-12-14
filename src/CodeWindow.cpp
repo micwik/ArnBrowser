@@ -22,6 +22,7 @@
 //
 
 #include "CodeWindow.hpp"
+#include "ScreenUtil.hpp"
 #include "ui_CodeWindow.h"
 #include "MTextEdit.hpp"
 #include <QFontMetrics>
@@ -279,7 +280,7 @@ void  CodeWindow::readSettings()
     QPoint  pos = _appSettings->value("codeEdit/pos", QPoint(200, 200)).toPoint();
     QSize  size = _appSettings->value("codeEdit/size", QSize(400, 400)).toSize();
     resize( size);
-    move( pos);
+    move( ScreenUtil::visiblePos( pos, this->size()));
 }
 
 

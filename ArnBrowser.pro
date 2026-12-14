@@ -52,6 +52,7 @@ SOURCES += src/main.cpp \
     src/TermWindow.cpp \
     src/MultiDelegate.cpp \
     src/Math.cpp \
+    src/ScreenUtil.cpp \
     src/CodeWindow.cpp \
     src/ArnModel.cpp \
     src/ManageWindow.cpp \
@@ -70,6 +71,7 @@ HEADERS += src/MainWindow.hpp \
     src/MultiDelegate.hpp \
     src/ItemDataRole.hpp \
     src/Math.hpp \
+    src/ScreenUtil.hpp \
     src/CodeWindow.hpp \
     src/ArnModel.hpp \
     src/MTextEdit.hpp \

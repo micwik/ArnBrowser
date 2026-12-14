@@ -22,6 +22,7 @@
 //
 
 #include "DiscoverWindow.hpp"
+#include "ScreenUtil.hpp"
 #include "ui_DiscoverWindow.h"
 #include <QInputDialog>
 #include <QCloseEvent>
@@ -225,7 +226,7 @@ void  DiscoverWindow::readSettings()
     QSize    size  = _appSettings->value("discover/size", QSize(500, 400)).toSize();
     QString  group = _appSettings->value("discover/group", QString()).toString();
     resize( size);
-    move( pos);
+    move( ScreenUtil::visiblePos( pos, this->size()));
     _ui->groupEdit->setText( group);
 }
 

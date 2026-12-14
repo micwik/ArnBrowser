@@ -22,6 +22,7 @@
 //
 
 #include "TermWindow.hpp"
+#include "ScreenUtil.hpp"
 #include "ui_TermWindow.h"
 #include <QInputDialog>
 #include <QSettings>
@@ -242,7 +243,7 @@ void  TermWindow::readSettings()
     QSize  size = _appSettings->value("term/size", QSize(400, 400)).toSize();
     _maxRows    = _settings->d.maxRows;
     resize( size);
-    move( pos);
+    move( ScreenUtil::visiblePos( pos, this->size()));
 }
 
 

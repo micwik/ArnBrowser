@@ -22,6 +22,7 @@
 //
 
 #include "QmlRunWindow.hpp"
+#include "ScreenUtil.hpp"
 #include <ArnInc/ArnItem.hpp>
 #include <ArnInc/ArnQml.hpp>
 #include <QString>
@@ -87,7 +88,7 @@ void  QmlRunWindow::readSettings()
     QPoint  pos = _appSettings->value("qmlRun/pos", QPoint(200, 200)).toPoint();
     //QSize  size = _appSettings->value("qmlRun/size", QSize(400, 400)).toSize();
     //resize( size);
-    QML_SET_POS( pos);
+    QML_SET_POS( ScreenUtil::visiblePos( pos, this->size()));
 }
 
 

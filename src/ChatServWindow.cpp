@@ -22,6 +22,7 @@
 //
 
 #include "ChatServWindow.hpp"
+#include "ScreenUtil.hpp"
 #include "ui_ChatServWindow.h"
 #include <QSettings>
 #include <QCloseEvent>
@@ -122,7 +123,7 @@ void  ChatServWindow::readSettings()
     QPoint  pos = _appSettings->value("chatServ/pos", QPoint(200, 200)).toPoint();
     QSize  size = _appSettings->value("chatServ/size", QSize(400, 400)).toSize();
     resize( size);
-    move( pos);
+    move( ScreenUtil::visiblePos( pos, this->size()));
 }
 
 

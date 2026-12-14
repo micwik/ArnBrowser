@@ -22,6 +22,7 @@
 //
 
 #include "SettingsWindow.hpp"
+#include "ScreenUtil.hpp"
 #include "ui_SettingsWindow.h"
 #include "SettingsHandler.hpp"
 #include <ArnInc/ArnClient.hpp>
@@ -104,7 +105,7 @@ void  SettingsWindow::readSettings()
     QPoint  pos   = _appSettings->value("set/pos", QPoint(200, 200)).toPoint();
     // QSize   size  = _appSettings->value("set/size", QSize(600, 500)).toSize();
     // resize( size);
-    move( pos);
+    move( ScreenUtil::visiblePos( pos, this->size()));
 
     _ui->userNameEdit->setText( _settings->d.userName);
     _ui->contactEdit->setText(  _settings->d.contact);

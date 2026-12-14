@@ -22,6 +22,7 @@
 //
 
 #include "LogWindow.hpp"
+#include "ScreenUtil.hpp"
 #include "ui_LogWindow.h"
 #include <QSettings>
 #include <QCloseEvent>
@@ -154,7 +155,7 @@ void LogWindow::readSettings()
     QSize  size = _appSettings->value("log/size", QSize(800, 250)).toSize();
     _ui->fileNameEdit->setText( fn);
     resize( size);
-    move( pos);
+    move( ScreenUtil::visiblePos( pos, this->size()));
 }
 
 

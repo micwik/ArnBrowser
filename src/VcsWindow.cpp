@@ -22,6 +22,7 @@
 //
 
 #include "VcsWindow.hpp"
+#include "ScreenUtil.hpp"
 #include "ArnModel.hpp"
 #include "ui_VcsWindow.h"
 #include <QInputDialog>
@@ -401,7 +402,7 @@ void  VcsWindow::readSettings()
     QSize       size  = _appSettings->value("vcs/size", QSize(500, 400)).toSize();
     QByteArray  split = _appSettings->value("vcs/split", _ui->splitter->saveState()).toByteArray();
     resize( size);
-    move( pos);
+    move( ScreenUtil::visiblePos( pos, this->size()));
     _ui->splitter->restoreState( split);
 }
 

@@ -22,6 +22,7 @@
 //
 
 #include "MainWindow.hpp"
+#include "ScreenUtil.hpp"
 #include "ui_MainWindow.h"
 #include "TermWindow.hpp"
 #include "LogWindow.hpp"
@@ -1071,7 +1072,7 @@ void  MainWindow::readSettings()
     bool  viewHidden = _appSettings->value("main/viewHidden", false).toBool();
     bool  hideBidir  = _appSettings->value("main/hideBidir",  true).toBool();
     resize( size);
-    move( pos);
+    move( ScreenUtil::visiblePos( pos, this->size()));
     _ui->viewHidden->setChecked( viewHidden);
     _ui->hideBidir->setChecked( hideBidir);
 }

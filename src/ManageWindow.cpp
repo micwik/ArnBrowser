@@ -22,6 +22,7 @@
 //
 
 #include "ManageWindow.hpp"
+#include "ScreenUtil.hpp"
 #include "ArnModel.hpp"
 #include "ArnInc/ArnCompat.hpp"
 #include "ui_ManageWindow.h"
@@ -386,7 +387,7 @@ void  ManageWindow::readSettings()
     QPoint  pos = _appSettings->value("manage/pos", QPoint(200, 200)).toPoint();
     QSize  size = _appSettings->value("manage/size", QSize(450, 300)).toSize();
     resize( size);
-    move( pos);
+    move( ScreenUtil::visiblePos( pos, this->size()));
 }
 
 
