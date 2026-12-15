@@ -26,6 +26,7 @@
 
 #include <QMainWindow>
 #include <QTreeView>
+#include <QPersistentModelIndex>
 #include "ArnModel.hpp"
 #include "Connector.hpp"
 
@@ -98,7 +99,7 @@ private slots:
     void  doChatAdd( const QString& text);
     void  doAbortKillRequest();
     void  doChatButtonEffect();
-    void  commandLsReply( const QStringList& subItems);
+    void  commandLsReply( const QStringList& subItems, const QString& path);
     void  stopFiltering();
     void  startFiltering();
     void  expandedReply( QModelIndex index);
@@ -148,7 +149,8 @@ private:
     QStringList _filterMatchPaths;
     QStringList _foldersToExpand;
     FilterState _filterState;
-    QModelIndex  _lastIndexMatch;
+    QPersistentModelIndex  _lastIndexMatch;
+    bool  _lastIndexMatchIsRoot;
     int  _curIndexRowNr;
     int  _nrIndexRows;
     int  _pathWidth;

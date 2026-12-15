@@ -87,6 +87,7 @@ MainWindow::MainWindow(QWidget *parent) :
     _curIndexRowNr      = 0;
     _nrIndexRows        = 0;
     _filterState        = FilterState::Init;
+    _lastIndexMatchIsRoot = true;
 
     _timerChatButEff = new QTimer( this);
     _timerChatButEff->setInterval(20);
@@ -117,7 +118,7 @@ MainWindow::MainWindow(QWidget *parent) :
     connect( _arnClient, SIGNAL(replyInfo(int,QByteArray)), SLOT(doRinfo(int,QByteArray)));
     connect( _arnClient, SIGNAL(killRequested()), this, SLOT(onKillRequest()));
     connect( _arnClient, SIGNAL(chatReceived(QString,int)), this, SLOT(onChatReceived(QString,int)));
-    connect( _arnClient, SIGNAL(replyLs(QStringList,QString)), this, SLOT(commandLsReply(QStringList)));
+    connect( _arnClient, SIGNAL(replyLs(QStringList,QString)), this, SLOT(commandLsReply(QStringList,QString)));
 
     //// Setup model
     _arnModel = new ArnModel( _connector, this);
@@ -495,8 +496,13 @@ void  MainWindow::updateHiddenTree( const QModelIndex& index)
 }
 
 
-void MainWindow::commandLsReply( const QStringList& itemList )
+void MainWindow::commandLsReply( const QStringList& itemList, const QString& path)
 {
+    // Ignore replies not belonging to the currently ongoing search
+    if (_filterState != FilterState::FindMatches || _filterSearchPaths.isEmpty()
+    ||  path != _filterSearchPaths.first())
+        return;
+
     QString prefixPath = _filterSearchPaths.first();
     _filterSearchPaths.removeFirst();
     foreach ( QString item, itemList ) {
@@ -548,6 +554,7 @@ void MainWindow::doFiltering()
         _ui->arnView->collapseAll();
     }
     else {
+        _timerStopFiltering->stop();  // Must not reset an ongoing search
         _filterState = FilterState::Init;
     }
     handleFiltering();
@@ -582,7 +589,7 @@ void MainWindow::rowInserted(QModelIndex index, int row)
     QString newPath = _connector->toNormPath( _arnModel->data( _arnModel->index(row, 0, index),
                                                                ArnModel::Role::Path).toString() );
     QString curIndexPath = "";
-    if (_lastIndexMatch != QModelIndex()) {
+    if (_lastIndexMatch.isValid()) {
         curIndexPath = _connector->toNormPath( _arnModel->data( _lastIndexMatch,
                                                                 ArnModel::Role::Path).toString() );
     }
@@ -616,7 +623,13 @@ void MainWindow::handleFiltering()
         handleFiltering();
     }
     else if ( _filterState == FilterState::FindMatches) {
-        _arnClient->commandLs( _filterSearchPaths.first());
+        if ( !_filterSearchPaths.isEmpty() ) {
+            _arnClient->commandLs( _filterSearchPaths.first());
+        }
+        else {
+            _filterState = FilterState::ExpandNextMatch;
+            handleFiltering();
+        }
     }
     else if ( _filterState == FilterState::ExpandNextMatch) {
         if ( !_filterMatchPaths.isEmpty() ) {
@@ -630,7 +643,13 @@ void MainWindow::handleFiltering()
         }
     }
     else if ( _filterState == FilterState::ExpandNextFolder) {
-        if ( !_foldersToExpand.isEmpty() ) {
+        if ( !_lastIndexMatchIsRoot && !_lastIndexMatch.isValid() ) {
+            // Matched node has been removed, skip this match
+            _foldersToExpand.clear();
+            _filterState = FilterState::ExpandNextMatch;
+            handleFiltering();
+        }
+        else if ( !_foldersToExpand.isEmpty() ) {
             _nrIndexRows = _arnModel->rowCount( _lastIndexMatch);
             if (_curIndexRowNr < _nrIndexRows) {
                 expandIndexIfMatchingFilter( _arnModel->index(_curIndexRowNr, 0, _lastIndexMatch) );
@@ -674,6 +693,7 @@ void MainWindow::expandIndexIfMatchingFilter( const QModelIndex index )
     if ( curIndexHasPath.contains( curFolder ) ) {
         _filterState = FilterState::ExpandNextFolder;
         _lastIndexMatch = index;
+        _lastIndexMatchIsRoot = !index.isValid();  // Root is the invalid index
         _foldersToExpand.removeFirst();
         _curIndexRowNr = 0;
         if (!_ui->arnView->isExpanded( _lastIndexMatch) && curIndexHasPath != "/" && !_foldersToExpand.isEmpty() ) {
