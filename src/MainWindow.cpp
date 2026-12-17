@@ -118,7 +118,7 @@ MainWindow::MainWindow(QWidget *parent) :
     connect( _arnClient, SIGNAL(replyInfo(int,QByteArray)), SLOT(doRinfo(int,QByteArray)));
     connect( _arnClient, SIGNAL(killRequested()), this, SLOT(onKillRequest()));
     connect( _arnClient, SIGNAL(chatReceived(QString,int)), this, SLOT(onChatReceived(QString,int)));
-    connect( _arnClient, SIGNAL(replyLs(QStringList,QString)), this, SLOT(commandLsReply(QStringList,QString)));
+    connect( _arnClient, SIGNAL(reply2Ls(QStringList,QString,int)), this, SLOT(commandLsReply(QStringList,QString)));
 
     //// Setup model
     _arnModel = new ArnModel( _connector, this);

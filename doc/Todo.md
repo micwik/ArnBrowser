@@ -18,6 +18,7 @@ Done in 4.2.1
 -------------
 
 * Fixed selection of ref in VCS window, had no effect in Qt6
+* Filter in main window no longer gets stuck when the server denies access to a folder
 
 
 Done in 4.2
