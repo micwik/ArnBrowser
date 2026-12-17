@@ -59,9 +59,7 @@ After a cancelled login the free folders were empty, fixed in ArnLib 4.2.1 (`UtC
 
 Marked in the tests with `QEXPECT_FAIL`, a test says "unexpectedly passed" when its bug is fixed.
 
-| Bug | Test |
-|---|---|
-| "Set Bits" can only be used once. It changes the item to a number, and then both "Set Bits" and "Edit" are missing in the context menu until the item is released. | `UtTree::testSetBits` |
+None open.
 
 Also seen, not used by the application: `MultiDelegate::setEditorData()` always checks a `QCheckBox`, as it uses the constant `QVariant::Bool` and not the value.
 
@@ -76,3 +74,4 @@ These fail without the fix of the bug:
 - `UtWindow::testSettingsCloseButton` (Qt6): settings were not saved by the Close button or Esc
 - `UtWindow::testLoginDialogResult` (Qt6): the Login dialog was not deleted
 - `UtConnect::testLoginClose`: login was stuck after closing the Login dialog with its window button
+- `UtTree::testSetBits`: Set Bits could only be used once for an item

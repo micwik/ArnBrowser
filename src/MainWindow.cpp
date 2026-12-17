@@ -1006,6 +1006,7 @@ void  MainWindow::setCurItemPath( const QString& path)
     bool  editEn =  arnItem.isOpen()
                 && !arnItem.isFolder()
                 && ((type == type.Null)
+                 || (type == type.Int)  // Text gets this type by Set Bits
                  || (type == type.ByteArray)
                  || (type == type.String));
     _ui->editButton->setEnabled( editEn);

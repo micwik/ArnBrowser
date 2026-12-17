@@ -410,8 +410,10 @@ void  UtTree::testSetBits()
     dialogs.answer<QDialog>( answer("6", "4", QDialogButtonBox::Ok));
     QVERIFY( _main->menuSelect("/data/bits", "Set Bits"));
     QCOMPARE( bits.toInt(), 5);
-    QEXPECT_FAIL("", "Known bug: Set Bits is missing when it has been used, as the type is changed", Continue);
-    QVERIFY( _main->menuTexts("/data/bits").contains("Set Bits"));
+    QVERIFY( _main->menuTexts("/data/bits").contains("Edit"));  // Also when the type is changed
+    dialogs.answer<QDialog>( answer("1", "0", QDialogButtonBox::Ok));
+    QVERIFY( _main->menuSelect("/data/bits", "Set Bits"));
+    QCOMPARE( bits.toInt(), 4);
     QVERIFY2( dialogs.isAllDone(), qPrintable( dialogs.unexpected().join(", ")));
 }
 

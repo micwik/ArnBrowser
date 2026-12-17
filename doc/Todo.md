@@ -23,6 +23,7 @@ Done in 4.2.1
 * Closing the picture viewer no longer removes the picture from Arn
 * Settings are saved also in Qt6, when leaving the Settings window with the Close button or Esc
 * Closing the login dialog with its window button works as Cancel, login was stuck until restart
+* Set Bits and Edit stay in the context menu after Set Bits has been used
 * Added unit tests with coverage measurement, see tests/tests.pro and doc/int/test_coverage.md
 
 
