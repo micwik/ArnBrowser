@@ -46,6 +46,8 @@ public:
     explicit DiscoverWindow( QSettings* appSettings, QWidget* parent = 0);
     ~DiscoverWindow();
 
+    void  reject()  override;
+
     void  getResult( QString& hostName, quint16& hostPort, QString& hostAddr);
     
 protected:

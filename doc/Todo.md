@@ -24,6 +24,7 @@ Done in 4.2.1
 * Settings are saved also in Qt6, when leaving the Settings window with the Close button or Esc
 * Closing the login dialog with its window button works as Cancel, login was stuck until restart
 * Set Bits and Edit stay in the context menu after Set Bits has been used
+* Esc closes the windows as the window button does, they were only hidden and a log was still written
 * Added unit tests with coverage measurement, see tests/tests.pro and doc/int/test_coverage.md
 
 

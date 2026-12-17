@@ -385,6 +385,13 @@ void  VcsWindow::sapiLsR( QStringList files)
 }
 
 
+//// Esc key, close as the window button. QDialog would only hide the window.
+void  VcsWindow::reject()
+{
+    close();
+}
+
+
 void  VcsWindow::closeEvent( QCloseEvent* event)
 {
     // qDebug() << "Close event";

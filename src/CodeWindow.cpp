@@ -266,6 +266,13 @@ void  CodeWindow::keyPressEvent( QKeyEvent* ev)
 }
 
 
+//// Esc key, close as the window button. QDialog would only hide the window.
+void  CodeWindow::reject()
+{
+    close();
+}
+
+
 void  CodeWindow::closeEvent( QCloseEvent* event)
 {
     // qDebug() << "Close event";

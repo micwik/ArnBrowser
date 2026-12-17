@@ -47,6 +47,8 @@ public:
     explicit TermWindow( QSettings* appSettings, const ConnectorPath& conPath, QWidget* parent = 0);
     ~TermWindow();
 
+    void  reject()  override;
+
 private slots:
     void  doPipeInputRq( QString text);
     void  doPipeInputPv( QString text);

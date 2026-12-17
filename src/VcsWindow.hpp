@@ -47,6 +47,8 @@ class VcsWindow : public QDialog
 public:
     explicit VcsWindow( QSettings* appSettings, Connector* connector, QWidget* parent = 0);
     ~VcsWindow();
+
+    void  reject()  override;
     
 private slots:
     void  on_reLoadButton_clicked();

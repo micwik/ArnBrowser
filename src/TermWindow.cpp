@@ -227,6 +227,13 @@ void  TermWindow::keyPressEvent( QKeyEvent* ev)
 }
 
 
+//// Esc key, close as the window button. QDialog would only hide the window.
+void  TermWindow::reject()
+{
+    close();
+}
+
+
 void  TermWindow::closeEvent( QCloseEvent* event)
 {
     // qDebug() << "Close event";

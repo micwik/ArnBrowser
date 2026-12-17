@@ -52,6 +52,7 @@ private slots:
     void  testVcsCommit();
     void  testVcsTagName();
     void  testVcsMessages();
+    void  testEscKey();
 
 private:
     ManageWindow*  newManage( const QString& path);
@@ -518,6 +519,22 @@ void  UtPersistWin::testVcsMessages()
     emit _sapi->rq_vcsBranchesR( QStringList("branch"));
     emit _sapi->rq_vcsNotify("notify text");
     QTRY_COMPARE( text->toPlainText().trimmed(), QString("notify text"));
+}
+
+
+//// The Esc key closes the window in the same way as its window button
+void  UtPersistWin::testEscKey()
+{
+    auto  test = [this]( QWidget* window, const QString& settingsName) {
+        QPointer<QWidget>  win = window;
+        win->move( 31, 42);
+        QTest::keyClick( win, Qt::Key_Escape);
+        QTest::qWait( 1);
+        QVERIFY2( !win, qPrintable( settingsName));
+        QCOMPARE( _set->value( settingsName + "/pos").toPoint(), QPoint( 31, 42));
+    };
+    test( newManage( _root), "manage");
+    test( newVcs(), "vcs");
 }
 
 

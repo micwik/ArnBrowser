@@ -135,6 +135,13 @@ void LogWindow::on_startLogButton_clicked()
 }
 
 
+//// Esc key, close as the window button. QDialog would only hide the window.
+void  LogWindow::reject()
+{
+    close();
+}
+
+
 void  LogWindow::closeEvent( QCloseEvent* event)
 {
     // qDebug() << "Close event";

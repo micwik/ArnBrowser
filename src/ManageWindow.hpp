@@ -56,6 +56,8 @@ class ManageWindow : public QDialog
 public:
     explicit ManageWindow( QSettings* appSettings, const ConnectorPath& conPath,  QWidget* parent = 0);
     ~ManageWindow();
+
+    void  reject()  override;
     
 private slots:
     void  on_itemEdit_textChanged( const QString& txt);

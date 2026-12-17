@@ -211,6 +211,13 @@ void  DiscoverWindow::onServiceSelectChanged()
 }
 
 
+//// Esc key, close as the window button. QDialog would only hide the window.
+void  DiscoverWindow::reject()
+{
+    close();
+}
+
+
 void  DiscoverWindow::closeEvent( QCloseEvent* event)
 {
     // qDebug() << "Close event";

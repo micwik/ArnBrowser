@@ -24,6 +24,7 @@ private slots:
     void  testConnectButton();
     void  testBrowseError();
     void  testSettings();
+    void  testEscKey();
     void  testMainConnect();
 
 private:
@@ -242,6 +243,18 @@ void  UtDiscover::testSettings()
     win = newWindow();
     QCOMPARE( win->pos(), QPoint( 31, 42));
     QCOMPARE( utChild<QLineEdit>( win, "groupEdit")->text(), QString("myGroup"));
+}
+
+
+//// The Esc key closes the window in the same way as its window button
+void  UtDiscover::testEscKey()
+{
+    QPointer<DiscoverWindow>  win = newWindow();
+    win->move( 31, 42);
+    QTest::keyClick( win, Qt::Key_Escape);
+    QTest::qWait( 1);
+    QVERIFY( !win);
+    QCOMPARE( _set->value("discover/pos").toPoint(), QPoint( 31, 42));
 }
 
 

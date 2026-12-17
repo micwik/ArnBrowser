@@ -390,6 +390,10 @@ void  UtConnect::testDiscoverCancel()
         utChild<QPushButton>( win, "cancelButton")->click();
     });
     main.click("discoverButton");
+    dialogs.answer<DiscoverWindow>( []( DiscoverWindow* win) {
+        QTest::keyClick( win, Qt::Key_Escape);
+    });
+    main.click("discoverButton");
     QVERIFY2( dialogs.isAllDone(), qPrintable( dialogs.unexpected().join(", ")));
     QVERIFY( !main.button("connectButton")->isChecked());
 }

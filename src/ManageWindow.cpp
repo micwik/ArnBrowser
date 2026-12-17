@@ -373,6 +373,13 @@ void  ManageWindow::mandatoryLsR( QStringList files)
 }
 
 
+//// Esc key, close as the window button. QDialog would only hide the window.
+void  ManageWindow::reject()
+{
+    close();
+}
+
+
 void  ManageWindow::closeEvent( QCloseEvent* event)
 {
     // qDebug() << "Close event";

@@ -62,6 +62,8 @@ private slots:
     void  testLoginDialogResult();
     void  testQmlRun();
     void  testWindowPosSaved();
+    void  testEscKey();
+    void  testEscKeyLog();
 
 private:
     Connector*  _con = nullptr;
@@ -699,6 +701,47 @@ void  UtWindow::testWindowPosSaved()
         QCOMPARE( win->size(), QSize( 710, 520));
         win->deleteLater();
     }
+}
+
+
+//// The Esc key closes the window in the same way as its window button
+void  UtWindow::testEscKey()
+{
+    const ConnectorPath  path( _con, "/@host/esc/item");
+    auto  test = [this]( QWidget* window, const QString& settingsName) {
+        QPointer<QWidget>  win = window;
+        win->move( 31, 42);
+        win->show();
+        QTest::keyClick( win, Qt::Key_Escape);
+        QTest::qWait( 1);
+        QVERIFY2( !win, qPrintable( settingsName));
+        QCOMPARE( _set->value( settingsName + "/pos").toPoint(), QPoint( 31, 42));
+    };
+    test( new TermWindow( _set, path), "term");
+    test( new LogWindow( _set, path), "log");
+    test( new CodeWindow( _set, path), "codeEdit");
+}
+
+
+//// Logging to the file ends with the Esc key
+void  UtWindow::testEscKeyLog()
+{
+    UtPipe  pipe("/@host/esc/log");
+    const QString  fileName = UtEnv::filePath("esc.txt");
+    _set->setValue("log/fileName", fileName);
+    LogWindow*  win = new LogWindow( _set, ConnectorPath( _con, "/@host/esc/log"));
+    win->show();
+    QTest::mouseClick( utChild<QPushButton>( win, "startLogButton"), Qt::LeftButton);
+    pipe._pv = QString("before");
+    QTRY_COMPARE( utChild<QLineEdit>( win, "lines")->text(), QString("1"));
+    QTest::keyClick( win, Qt::Key_Escape);
+    pipe._pv = QString("after");
+    QTest::qWait( 50);
+    utCloseWindows();  // A window still alive writes the rest to the file
+
+    QFile  file( fileName);
+    QVERIFY( file.open( QIODevice::ReadOnly | QIODevice::Text));
+    QCOMPARE( QString::fromUtf8( file.readAll()), QString(">before\n"));
 }
 
 

@@ -45,6 +45,8 @@ public:
     explicit CodeWindow( QSettings* appSettings, const ConnectorPath& conPath, QWidget* parent = 0);
     ~CodeWindow();
 
+    void  reject()  override;
+
     void  loadFile( const QString& fileName);
     void  setText( const QString& text);
     void  saveFile( const QString& fileName);

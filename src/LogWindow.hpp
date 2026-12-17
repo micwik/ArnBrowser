@@ -45,6 +45,8 @@ public:
     explicit LogWindow( QSettings* appSettings, const ConnectorPath& conPath, QWidget *parent = 0);
     ~LogWindow();
 
+    void  reject()  override;
+
 private slots:
     void  doPipeInputRq( const QString& text);
     void  doPipeInputPv( const QString& text);

@@ -2,13 +2,13 @@
 
 | | |
 |---|---|
-| Commit | `f4d7c6d`, branch `arn4`, plus the tests added together with this report |
+| Commit | `067123e`, branch `arn4`, plus the bug fixes up to this report |
 | Report date | 2026-12-18 |
 | Build | Qt 6.6.3, gcc 13.3.1 (`--coverage -O0`), Linux x86_64, ArnLib 4.2.1 compiled in, QML on, QScintilla off |
-| Tests | `ArnBrowserTestAll` (the 8 test classes of ArnBrowserUtest1/2/3): **153 passed, 0 failed, 0 skipped** |
-| Result | **99.1 % line coverage, 100 % function coverage** of `src/` (2730 of 2754 lines, 297 of 297 functions) |
+| Tests | `ArnBrowserTestAll` (the 8 test classes of ArnBrowserUtest1/2/3): **160 passed, 0 failed, 0 skipped** |
+| Result | **99.2 % line coverage, 100 % function coverage** of `src/` (2733 of 2756 lines, 299 of 299 functions) |
 
-The same tests also pass with Qt 5.15.2. "Passed" includes 5 tests with checks marked as known failures, see "Bugs found". Two of them are only marked in Qt6.
+The same tests also pass with Qt 5.15.2. No check is marked as a known failure, see "Bugs found".
 
 ## How to measure
 
@@ -75,3 +75,4 @@ These fail without the fix of the bug:
 - `UtWindow::testLoginDialogResult` (Qt6): the Login dialog was not deleted
 - `UtConnect::testLoginClose`: login was stuck after closing the Login dialog with its window button
 - `UtTree::testSetBits`: Set Bits could only be used once for an item
+- `testEscKey` in `UtWindow`, `UtPersistWin` and `UtDiscover`, and `UtWindow::testEscKeyLog`: Esc only hid the window
