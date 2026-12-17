@@ -849,7 +849,10 @@ void MainWindow::doClientStateChanged( int status)
 void  MainWindow::doStartLogin( int contextCode)
 {
     if (_isLoginDialog)  return;  // Login dialog already in use
-    if (_isLoginCancel)  return;  // User has canceled login earlier
+    if (_isLoginCancel) {  // User has canceled login earlier
+        _arnClient->loginToArn("", "");  // Continue with only freePaths, also after a reconnect
+        return;
+    }
 
     if (contextCode == 5) {
         connection( false);
@@ -880,7 +883,7 @@ void  MainWindow::doEndLogin( int resultCode)
         }
         //// Proceed with only viewing freePaths
         doClientStateChanged( ArnClient::ConnectStat::Connected);
-        _arnClient->loginToArn("", "");  // Empty login to set local allow (all)
+        _arnClient->loginToArn("", "");  // Empty login, only freePaths are synced
 
         _runPostLoginCancel = true;
         _isLoginCancel      = true;

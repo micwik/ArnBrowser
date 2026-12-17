@@ -1,10 +1,11 @@
 // Helper program for the ArnBrowser tests: a small Arn server with known data on loopback.
-//   ArnBrowserTestServer [--port <port>] [--login] [--encrypt]
+//   ArnBrowserTestServer [--port <port>] [--login] [--encrypt] [--readme <text>]
 // Prints "PORT=<port>" when started and quits at the end of its input, i.e. when the test that
 // started it is done (or has crashed).
 //
 // --login    Login is demanded, user "user" with password "pass" has all access
 // --encrypt  Encryption is demanded
+// --readme   Another value of /free/readme, e.g. to see that it is synced again
 //
 // Served for the tests:
 //   /server/cmd          A command to the server: "chat <text>", "prio <text>" or "kill"
@@ -65,6 +66,9 @@ int  main( int argc, char* argv[])
     const QStringList  args = app.arguments();
 
     setupData();
+    int  readmeArg = args.indexOf("--readme");
+    if (readmeArg >= 0)
+        ArnM::setValue("/free/readme", args.value( readmeArg + 1));
 
     ArnPipe  echo;
     echo.open("/pipe/echo!");

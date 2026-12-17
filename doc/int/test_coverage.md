@@ -55,11 +55,10 @@ ArnBrowserUtest2 and 3 use a real Arn server on loopback, `ArnBrowserTestServer`
 
 ## Bugs found
 
-After a cancelled login the free folders were empty, fixed in ArnLib 4.2.1 (`UtConnect::testLoginCancel`).
-
 Marked in the tests with `QEXPECT_FAIL`, a test says "unexpectedly passed" when its bug is fixed.
 
-None open.
+None open. Fixed: after a cancelled login the free folders were empty, ArnLib synced nothing
+before a login (`UtConnect::testLoginCancel`, needs ArnLib 4.2.1 at both ends).
 
 Also seen, not used by the application: `MultiDelegate::setEditorData()` always checks a `QCheckBox`, as it uses the constant `QVariant::Bool` and not the value.
 
@@ -73,6 +72,7 @@ These fail without the fix of the bug:
 - `testViewPicture` in `UtDelegate` and `UtTree`: the picture was lost when its viewer was closed
 - `UtWindow::testSettingsCloseButton` (Qt6): settings were not saved by the Close button or Esc
 - `UtWindow::testLoginDialogResult` (Qt6): the Login dialog was not deleted
+- `UtConnect::testLoginCancelReconnect`: the free folders were not synced again after a reconnect
 - `UtConnect::testLoginClose`: login was stuck after closing the Login dialog with its window button
 - `UtTree::testSetBits`: Set Bits could only be used once for an item
 - `testEscKey` in `UtWindow`, `UtPersistWin` and `UtDiscover`, and `UtWindow::testEscKeyLog`: Esc only hid the window

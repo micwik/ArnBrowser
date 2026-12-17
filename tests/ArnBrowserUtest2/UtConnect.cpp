@@ -25,6 +25,7 @@ private slots:
     void  testLogin();
     void  testLoginRetry();
     void  testLoginCancel();
+    void  testLoginCancelReconnect();
     void  testLoginCancelFilter();
     void  testLoginClose();
     void  testLoginServerLost();
@@ -203,6 +204,26 @@ void  UtConnect::testLoginCancel()
     main.click("connectButton");
     QVERIFY( utLogin("user", "pass"));
     QVERIFY( main.waitTree());
+}
+
+
+//// The free folders are synced again when the server comes back, without a new login dialog
+void  UtConnect::testLoginCancelReconnect()
+{
+    const QString  readme = "/@host/free/readme";
+    UtServer  server;
+    QVERIFY( server.start( {"--login"}));
+    const int  port = server.port();
+    UtMain  main;
+    main.startConnect( port);
+    QVERIFY( utLoginCancel());
+    QVERIFY( main.expandTo("/free/readme").isValid());
+    QTRY_COMPARE( ArnM::valueString( readme), QString("free for all"));
+
+    server.stop();
+    QVERIFY( server.start( {"--login", "--port", QString::number( port), "--readme", "changed"}));
+    QTRY_COMPARE_WITH_TIMEOUT( ArnM::valueString( readme), QString("changed"), 10000);
+    QVERIFY( !utWindow<LoginDialog>( 100));
 }
 
 
