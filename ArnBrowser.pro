@@ -37,9 +37,6 @@ greaterThan(QT_MAJOR_VERSION, 4) {
 QMAKE_CXXFLAGS += -std=c++11
 QMAKE_CXXFLAGS_WARN_ON = -Wall -Wno-deprecated-declarations
 
-QT += gui
-greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
-
 TARGET = ArnBrowser
 TEMPLATE = app
 OBJECTS_DIR = build
@@ -47,74 +44,20 @@ MOC_DIR = build
 RCC_DIR = build
 UI_DIR = build
 
-SOURCES += src/main.cpp \
-    src/MainWindow.cpp \
-    src/TermWindow.cpp \
-    src/MultiDelegate.cpp \
-    src/Math.cpp \
-    src/ScreenUtil.cpp \
-    src/CodeWindow.cpp \
-    src/ArnModel.cpp \
-    src/ManageWindow.cpp \
-    src/VcsWindow.cpp \
-    src/DiscoverWindow.cpp \
-    src/MTextEdit.cpp \
-    src/Connector.cpp \
-    src/LogWindow.cpp \
-    src/LoginDialog.cpp \
-    src/SettingsWindow.cpp \
-    src/ChatServWindow.cpp \
-    src/SettingsHandler.cpp
+# All sources except main.cpp, also used by the tests
+include(src/ArnBrowser.pri)
 
-HEADERS += src/MainWindow.hpp \
-    src/TermWindow.hpp \
-    src/MultiDelegate.hpp \
-    src/ItemDataRole.hpp \
-    src/Math.hpp \
-    src/ScreenUtil.hpp \
-    src/CodeWindow.hpp \
-    src/ArnModel.hpp \
-    src/MTextEdit.hpp \
-    src/ManageWindow.hpp \
-    src/VcsWindow.hpp \
-    src/DiscoverWindow.hpp \
-    src/Connector.hpp \
-    src/LogWindow.hpp \
-    src/LoginDialog.hpp \
-    src/SettingsWindow.hpp \
-    src/ChatServWindow.hpp \
-    src/SettingsHandler.hpp
-
-FORMS += src/MainWindow.ui \
-    src/TermWindow.ui \
-    src/CodeWindow.ui \
-    src/ManageWindow.ui \
-    src/VcsWindow.ui \
-    src/DiscoverWindow.ui \
-    src/LogWindow.ui \
-    src/LoginDialog.ui \
-    src/SettingsWindow.ui \
-    src/ChatServWindow.ui
-
-RESOURCES += \
-    src/files.qrc
+SOURCES += src/main.cpp
 
 RC_FILE = src/arnbrowser_ico.rc
 
 OTHER_FILES += \
     README.md \
     doc/Install.md \
-    doc/Todo.md
+    doc/Todo.md \
+    doc/int/test_coverage.md
 
 
-contains(ARN, qml) {
-    DEFINES += QMLRUN
-    SOURCES += src/QmlRunWindow.cpp
-    HEADERS += src/QmlRunWindow.hpp
-}
-
-
-INCLUDEPATH += src
 
 qscintilla {
     DEFINES += QSCINTILLA

@@ -1,0 +1,5 @@
+ArnBrowserTestAll
+moc_*
+*.moc
+qrc_*
+ui_*
