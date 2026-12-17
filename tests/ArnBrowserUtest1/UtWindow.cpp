@@ -33,14 +33,6 @@ static QTextEdit*  utEditor( CodeWindow* win)
 }
 
 
-//// Qt6 has no close event when closing a dialog already hidden by accept() or reject()
-#if QT_VERSION >= QT_VERSION_CHECK( 6, 0, 0)
-#  define UT_EXPECT_FAIL_QT6( text)  QEXPECT_FAIL("", text, Continue)
-#else
-#  define UT_EXPECT_FAIL_QT6( text)
-#endif
-
-
 class UtWindow : public QObject
 {
     Q_OBJECT
@@ -653,9 +645,7 @@ void  UtWindow::testLoginDialogResult()
     QCOMPARE( user, QString("me"));
     QCOMPARE( password, QString("secret"));
     QTest::qWait( 1);
-    UT_EXPECT_FAIL_QT6("Known bug: the closed dialog is not deleted in Qt6");
     QVERIFY( !dialog);
-    delete dialog;
 
     dialog = new LoginDialog( 0);
     QSignalSpy  spyFinished2( dialog.data(), SIGNAL(finished(int)));
@@ -663,7 +653,8 @@ void  UtWindow::testLoginDialogResult()
     QTest::mouseClick( buttons->button( QDialogButtonBox::Cancel), Qt::LeftButton);
     QCOMPARE( spyFinished2.count(), 1);
     QCOMPARE( spyFinished2.at(0).at(0).toInt(), int( QDialog::Rejected));
-    delete dialog;
+    QTest::qWait( 1);
+    QVERIFY( !dialog);
 }
 
 

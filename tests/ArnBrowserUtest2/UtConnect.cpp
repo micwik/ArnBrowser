@@ -26,6 +26,7 @@ private slots:
     void  testLoginRetry();
     void  testLoginCancel();
     void  testLoginCancelFilter();
+    void  testLoginClose();
     void  testLoginServerLost();
     void  testEncrypted();
     void  testEncryptMismatch();
@@ -218,6 +219,28 @@ void  UtConnect::testLoginCancelFilter()
     QTRY_VERIFY( !main.isShown("/free/"));
     main.filter("");
     QTRY_VERIFY( main.isShown("/free/"));
+}
+
+
+//// The window button of the login dialog works as Cancel, then it's possible to login again
+void  UtConnect::testLoginClose()
+{
+    UtServer  server;
+    QVERIFY( server.start( {"--login"}));
+    UtMain  main;
+    main.startConnect( server.port());
+    LoginDialog*  dialog = utWindow<LoginDialog>();
+    QVERIFY( dialog);
+    dialog->close();
+    QTRY_VERIFY( main.index("/free/").isValid());
+    QVERIFY( main.button("connectStat")->isChecked());
+
+    main.click("connectButton");  // Disconnect and login
+    QTRY_VERIFY( main.button("discoverButton")->isVisible());
+    QTRY_VERIFY( main.button("connectButton")->isEnabled());
+    main.click("connectButton");
+    QVERIFY( utLogin("user", "pass"));
+    QVERIFY( main.waitTree());
 }
 
 

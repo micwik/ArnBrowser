@@ -26,8 +26,6 @@
 
 #include <QDialog>
 
-class QCloseEvent;
-
 namespace Ui {
 class LoginDialog;
 }
@@ -42,11 +40,8 @@ public:
 
     void  getResult( QString& userName,  QString& password);
 
-    virtual void  accept();
-    virtual void  reject();
-
-protected:
-    void  closeEvent( QCloseEvent *event);
+    //! Runs however the dialog is closed, also by Esc and the window button
+    void  done( int result)  override;
 
 private:
     void  setGuiNoLogin();

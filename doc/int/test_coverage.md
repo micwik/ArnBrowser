@@ -61,7 +61,6 @@ Marked in the tests with `QEXPECT_FAIL`, a test says "unexpectedly passed" when 
 
 | Bug | Test |
 |---|---|
-| The Login dialog is never deleted after OK or Cancel in Qt6, as Qt6 has no close event for a dialog already hidden by `QDialog::accept()` or `reject()`. | `UtWindow::testLoginDialogResult` |
 | "Set Bits" can only be used once. It changes the item to a number, and then both "Set Bits" and "Edit" are missing in the context menu until the item is released. | `UtTree::testSetBits` |
 
 Also seen, not used by the application: `MultiDelegate::setEditorData()` always checks a `QCheckBox`, as it uses the constant `QVariant::Bool` and not the value.
@@ -75,3 +74,5 @@ These fail on the code from before the two fixes that come before the tests on a
 These fail without the fix of the bug:
 - `testViewPicture` in `UtDelegate` and `UtTree`: the picture was lost when its viewer was closed
 - `UtWindow::testSettingsCloseButton` (Qt6): settings were not saved by the Close button or Esc
+- `UtWindow::testLoginDialogResult` (Qt6): the Login dialog was not deleted
+- `UtConnect::testLoginClose`: login was stuck after closing the Login dialog with its window button

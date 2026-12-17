@@ -24,7 +24,6 @@
 #include "LoginDialog.hpp"
 #include "ui_LoginDialog.h"
 #include <QDialogButtonBox>
-#include <QCloseEvent>
 #include <QDebug>
 
 
@@ -85,23 +84,8 @@ void  LoginDialog::getResult( QString& userName, QString& password)
 }
 
 
-void LoginDialog::accept()
+void  LoginDialog::done( int result)
 {
-    QDialog::accept();
-    close();
-}
-
-
-void LoginDialog::reject()
-{
-    QDialog::reject();
-    close();
-}
-
-
-void  LoginDialog::closeEvent( QCloseEvent* event)
-{
-    // qDebug() << "LoginDialog Close event";
-    event->accept();
+    QDialog::done( result);  // Emits finished(), the result can still be read
     deleteLater();
 }
