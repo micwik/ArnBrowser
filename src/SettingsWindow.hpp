@@ -28,7 +28,6 @@
 
 class SettingsHandler;
 class QSettings;
-class QCloseEvent;
 
 namespace Ui {
 class SettingsWindow;
@@ -43,11 +42,8 @@ public:
     explicit SettingsWindow( SettingsHandler* settings, QWidget *parent = 0);
     ~SettingsWindow();
 
-    virtual void  accept();
-    virtual void  reject();
-
-protected:
-    void  closeEvent( QCloseEvent *event);
+    //! Runs however the dialog is closed, also by Esc and the window button
+    void  done( int result)  override;
 
 private slots:
     void  on_generateButton_clicked();

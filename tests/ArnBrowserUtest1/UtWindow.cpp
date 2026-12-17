@@ -506,7 +506,7 @@ void  UtWindow::testSettingsValues()
 }
 
 
-//// The Close button and the Enter key save the settings in the same way
+//// The settings are saved in the same way by the Close button, the Esc key and accept()
 void  UtWindow::testSettingsCloseButton()
 {
     SettingsHandler  settings( _set);
@@ -517,20 +517,24 @@ void  UtWindow::testSettingsCloseButton()
     QTest::mouseClick( utChild<QDialogButtonBox>( win, "buttonBox")->button( QDialogButtonBox::Close), Qt::LeftButton);
     QTest::qWait( 1);
     saved.readSettings();
-    UT_EXPECT_FAIL_QT6("Known bug: settings are not saved by the Close button in Qt6");
     QCOMPARE( saved.d.userName, QString("by button"));
-    UT_EXPECT_FAIL_QT6("Known bug: the closed window is not deleted in Qt6");
     QVERIFY( !win);
-    delete win;
+
+    win = new SettingsWindow( &settings);
+    utChild<QLineEdit>( win, "userNameEdit")->setText("by esc");
+    QTest::keyClick( win, Qt::Key_Escape);
+    QTest::qWait( 1);
+    saved.readSettings();
+    QCOMPARE( saved.d.userName, QString("by esc"));
+    QVERIFY( !win);
 
     win = new SettingsWindow( &settings);
     utChild<QLineEdit>( win, "userNameEdit")->setText("by accept");
     win->accept();
     QTest::qWait( 1);
     saved.readSettings();
-    UT_EXPECT_FAIL_QT6("Known bug: settings are not saved by accept() in Qt6");
     QCOMPARE( saved.d.userName, QString("by accept"));
-    delete win;
+    QVERIFY( !win);
 }
 
 

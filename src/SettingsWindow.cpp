@@ -28,7 +28,6 @@
 #include <ArnInc/ArnClient.hpp>
 #include <ArnInc/Arn.hpp>
 #include <QDialogButtonBox>
-#include <QCloseEvent>
 #include <QSettings>
 #include <QDebug>
 #include <QFontDialog>
@@ -60,25 +59,10 @@ SettingsWindow::~SettingsWindow()
 }
 
 
-void  SettingsWindow::accept()
+void  SettingsWindow::done( int result)
 {
-    QDialog::accept();
-    close();
-}
-
-
-void  SettingsWindow::reject()
-{
-    QDialog::reject();
-    close();
-}
-
-
-void  SettingsWindow::closeEvent( QCloseEvent* event)
-{
-    // qDebug() << "SettingsWindow Close event";
     writeSettings();
-    event->accept();
+    QDialog::done( result);
     deleteLater();
 }
 
