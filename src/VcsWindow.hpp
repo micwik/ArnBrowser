@@ -57,7 +57,7 @@ private slots:
     void  on_statusButton_clicked();
     void  onTreeChanged();
     void  onRefTypeChanged();
-    void  onRefChanged( QString refTxt);
+    void  onRefChanged();
 
     void  doCloseTagWindow(QString tagName);
     void  doCloseCommitWindow( QString msg);

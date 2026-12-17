@@ -14,6 +14,12 @@ Minor
 
 
 
+Done in 4.2.1
+-------------
+
+* Fixed selection of ref in VCS window, had no effect in Qt6
+
+
 Done in 4.2
 -----------
 

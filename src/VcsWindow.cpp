@@ -54,7 +54,7 @@ VcsWindow::VcsWindow( QSettings* appSettings, Connector* connector, QWidget* par
     connect( _ui->treeRepoButton, SIGNAL(clicked()), this, SLOT(onTreeChanged()));
     connect( _ui->refIdButton, SIGNAL(clicked()), this, SLOT(onRefTypeChanged()));
     connect( _ui->refTagButton, SIGNAL(clicked()), this, SLOT(onRefTypeChanged()));
-    connect( _ui->refSel, SIGNAL(currentIndexChanged(QString)), this, SLOT(onRefChanged(QString)));
+    connect( _ui->refSel, SIGNAL(currentIndexChanged(int)), this, SLOT(onRefChanged()));
 
     doUpdate();
 }
@@ -252,10 +252,8 @@ void  VcsWindow::onRefTypeChanged()
 }
 
 
-void  VcsWindow::onRefChanged( QString refTxt)
+void  VcsWindow::onRefChanged()
 {
-    Q_UNUSED( refTxt);
-
     _ui->textView->setText("");
 
     QString ref = getRef();
