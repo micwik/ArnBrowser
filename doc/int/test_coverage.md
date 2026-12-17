@@ -73,6 +73,7 @@ These fail without the fix of the bug:
 - `UtWindow::testSettingsCloseButton` (Qt6): settings were not saved by the Close button or Esc
 - `UtWindow::testLoginDialogResult` (Qt6): the Login dialog was not deleted
 - `UtConnect::testLoginCancelReconnect`: the free folders were not synced again after a reconnect
+- `UtWindow::testLoginDialog`: OK could be used with an empty user name, then the login was stuck
 - `UtConnect::testLoginClose`: login was stuck after closing the Login dialog with its window button
 - `UtTree::testSetBits`: Set Bits could only be used once for an item
 - `testEscKey` in `UtWindow`, `UtPersistWin` and `UtDiscover`, and `UtWindow::testEscKeyLog`: Esc only hid the window

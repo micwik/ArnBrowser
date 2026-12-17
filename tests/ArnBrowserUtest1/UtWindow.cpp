@@ -628,6 +628,16 @@ void  UtWindow::testLoginDialog()
     QDialogButtonBox*  buttons = utChild<QDialogButtonBox>( dialog, "buttonBox");
     QCOMPARE( buttons->button( QDialogButtonBox::Ok) != nullptr, isLogin);
     QCOMPARE( buttons->button( QDialogButtonBox::Abort) != nullptr, !isLogin);
+    if (!isLogin)  return;
+
+    //// OK needs a user name
+    QPushButton*  okButton = buttons->button( QDialogButtonBox::Ok);
+    QLineEdit*  userEdit = utChild<QLineEdit>( dialog, "userEdit");
+    QVERIFY( !okButton->isEnabled());
+    userEdit->setText("me");
+    QVERIFY( okButton->isEnabled());
+    userEdit->clear();
+    QVERIFY( !okButton->isEnabled());
 }
 
 

@@ -43,6 +43,9 @@ public:
     //! Runs however the dialog is closed, also by Esc and the window button
     void  done( int result)  override;
 
+private slots:
+    void  doUserNameChanged( const QString& userName);
+
 private:
     void  setGuiNoLogin();
 

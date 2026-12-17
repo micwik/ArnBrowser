@@ -24,6 +24,7 @@
 #include "LoginDialog.hpp"
 #include "ui_LoginDialog.h"
 #include <QDialogButtonBox>
+#include <QPushButton>
 #include <QDebug>
 
 
@@ -33,6 +34,8 @@ LoginDialog::LoginDialog( int contextCode, QWidget* parent) :
 {
     _ui->setupUi( this);
     this->setWindowTitle( QString("Login ARN"));
+    doUserNameChanged( _ui->userEdit->text());  // A login needs a user name
+    connect( _ui->userEdit, SIGNAL(textChanged(QString)), this, SLOT(doUserNameChanged(QString)));
     setModal( true);
     show();
 
@@ -81,6 +84,14 @@ void  LoginDialog::getResult( QString& userName, QString& password)
 {
     userName = _ui->userEdit->text();
     password = _ui->passEdit->text();
+}
+
+
+void  LoginDialog::doUserNameChanged( const QString& userName)
+{
+    QPushButton*  okButton = _ui->buttonBox->button( QDialogButtonBox::Ok);
+    if (okButton)  // Not there when login isn't possible
+        okButton->setEnabled( !userName.isEmpty());
 }
 
 
