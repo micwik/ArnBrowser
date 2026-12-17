@@ -738,12 +738,11 @@ void MainWindow::updateFilterIndex(QModelIndex index)
 
     // Show all parents of a child that is matching with filter
     if (hideRow == false) {
-        int curRow = parentIndex.row();
-        parentIndex = _arnModel->parent( parentIndex);
-        while (parentIndex != QModelIndex()) {
-            _ui->arnView->setRowHidden( curRow, parentIndex, hideRow );
-            curRow = parentIndex.row();
-            parentIndex = _arnModel->parent( parentIndex);
+        while (parentIndex.isValid()) {  // Root is the invalid index
+            QModelIndex grandParentIndex = _arnModel->parent( parentIndex);
+            _ui->arnView->setRowHidden( parentIndex.row(), grandParentIndex, hideRow );
+            _arnModel->data( parentIndex, ArnModel::Role::Hidden);  // Hidden folder stays hidden
+            parentIndex = grandParentIndex;
         }
     }
 

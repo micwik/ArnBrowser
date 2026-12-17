@@ -29,6 +29,8 @@ private slots:
     void  testViewPicture();
     void  testTooltip();
     void  testFilter();
+    void  testFilterTopFolder();
+    void  testFilterHiddenFolder();
     void  testFilterAgain();
     void  testFilterNoMatch();
     void  testHidden();
@@ -160,6 +162,34 @@ void  UtTree::testFilter()
     QTRY_VERIFY( _main->isShown("/other/"));
     QVERIFY( _main->isShown("/test/beta/"));
     QVERIFY( !_main->view->isExpanded( _main->index("/test/")));
+}
+
+
+//// All folders above a match are shown, also the one at the top of the tree
+void  UtTree::testFilterTopFolder()
+{
+    _main->filter("alpha");
+    QTRY_VERIFY( _main->index("/deep/one/alphabet/").isValid());
+    QTRY_VERIFY( !_main->isShown("/other/"));
+    QTRY_VERIFY( _main->isShown("/test/alpha/"));
+    QTRY_VERIFY( _main->isShown("/deep/one/alphabet/"));
+    QVERIFY( !_main->isShown("/test/beta/"));
+}
+
+
+//// A hidden folder isn't shown by what is in it, neither with or without a filter
+void  UtTree::testFilterHiddenFolder()
+{
+    _main->button("viewHidden")->click();
+    QVERIFY( _main->expandTo("/.hidden/value").isValid());
+    _main->button("viewHidden")->click();
+    QVERIFY( !_main->isShown("/.hidden/"));
+    _main->filter("value");
+    QTRY_VERIFY( _main->index("/other/gamma/value").isValid());
+    QVERIFY( !_main->isShown("/.hidden/"));
+    _main->filter("");
+    QTRY_VERIFY( _main->isShown("/data/"));
+    QVERIFY( !_main->isShown("/.hidden/"));
 }
 
 
