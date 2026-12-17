@@ -20,6 +20,7 @@ Done in 4.2.1
 * Fixed selection of ref in VCS window, had no effect in Qt6
 * Filter in main window no longer gets stuck when the server denies access to a folder
 * Filter in main window also shows the top folder when something inside it matches
+* Closing the picture viewer no longer removes the picture from Arn
 * Added unit tests with coverage measurement, see tests/tests.pro and doc/int/test_coverage.md
 
 

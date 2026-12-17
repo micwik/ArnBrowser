@@ -407,8 +407,8 @@ void MultiDelegate::setModelData(QWidget *editor, QAbstractItemModel *model,
         Q_ASSERT( ed);
         value = QVariant( ed->dateTime());
     }
-    else if (className == "IconViewer") {
-        return;
+    else if (className == "PixmapViewer") {
+        return;  // Only a viewer, there is nothing to store
     }
     else if (className == "QComboBox") {
         QComboBox*  ed = qobject_cast<QComboBox*>(editor);

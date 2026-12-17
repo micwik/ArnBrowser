@@ -51,7 +51,6 @@ ArnBrowserUtest2 and 3 use a real Arn server on loopback, `ArnBrowserTestServer`
 | `MainWindow::changeEvent()` | Change of language |
 | `ArnModel::doFakePath()` | A free path that is an item and not a folder |
 | `ScreenUtil::visiblePos()` | No screen at all |
-| `MultiDelegate::setModelData()` | The class name `IconViewer`, no such class exists |
 | Other | `break` and `}` that can't be reached |
 
 ## Bugs found
@@ -63,7 +62,6 @@ Marked in the tests with `QEXPECT_FAIL`, a test says "unexpectedly passed" when 
 | Bug | Test |
 |---|---|
 | Settings changed in the Settings window are not saved with its Close button or the Esc key in Qt6, only when the window itself is closed. Qt6 has no close event for a dialog already hidden by `QDialog::accept()` or `reject()`. For the same reason the Settings window and the Login dialog are never deleted. | `UtWindow::testSettingsCloseButton`, `testLoginDialogResult` |
-| A picture value is lost in Arn when its viewer is closed. `MultiDelegate::setModelData()` tests for the old class name `IconViewer`, so an empty value is stored. | `UtDelegate::testViewPicture`, `UtTree::testViewPicture` |
 | "Set Bits" can only be used once. It changes the item to a number, and then both "Set Bits" and "Edit" are missing in the context menu until the item is released. | `UtTree::testSetBits` |
 
 Also seen, not used by the application: `MultiDelegate::setEditorData()` always checks a `QCheckBox`, as it uses the constant `QVariant::Bool` and not the value.
@@ -73,3 +71,6 @@ Also seen, not used by the application: `MultiDelegate::setEditorData()` always 
 These fail on the code from before the two fixes that come before the tests on arn4 (from `a78f714` on arn5), tested with `qmake ARNBROWSER_SRC=<old src>`:
 - `UtPersistWin::testVcsRefs` and `testVcsTags` (Qt6): selecting a ref had no effect
 - `UtConnect::testLoginCancelFilter`: the filter got stuck when the server denied access
+
+These fail without the fix of the bug:
+- `testViewPicture` in `UtDelegate` and `UtTree`: the picture was lost when its viewer was closed

@@ -132,7 +132,6 @@ void  UtTree::testViewPicture()
     QVERIFY( viewer);
     viewer->reject();
     QTRY_VERIFY( !viewer);
-    QEXPECT_FAIL("", "Known bug: the picture is lost in Arn when the viewer is closed", Continue);
     QCOMPARE( index.data( Qt::EditRole).userType(), int( QMetaType::QImage));
 }
 

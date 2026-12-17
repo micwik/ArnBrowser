@@ -309,8 +309,6 @@ void  UtDelegate::testViewPicture()
     viewer->reject();
     QTRY_VERIFY( !ptr);
     QVERIFY( spyClose.count() >= 1);
-    QEXPECT_FAIL("", "Known bug: the picture is lost when the viewer is closed, "
-                     "setModelData() doesn't know the class name PixmapViewer", Continue);
     QCOMPARE( index.data( Qt::EditRole).userType(), value.userType());
 }
 
